@@ -1,0 +1,43 @@
+name: Verify Dossiers & Experiments
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify all 100 problem dossiers and demos exist
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path(".")
+          md_files = sorted(root.glob("volumes/*/problems/*.md"))
+          print(f"Found {len(md_files)} problem dossiers.")
+          assert len(md_files) == 100, f"Expected 100 dossiers, found {len(md_files)}"
+
+          demos = sorted(root.glob("demos/*.html"))
+          assert len(demos) >= 6, f"Expected >=6 HTML demos, found {len(demos)}"
+          assert (root / "index.html").is_file() and (root / "js/dossiers.js").is_file()
+          PY
+
+      - name: Run all 8 reproducible CS Python experiments
+        run: |
+          python experiments/sat_scaling.py
+          python experiments/np_completeness_chain.py
+          python experiments/grover_amplitude_amplification.py
+          python experiments/hallucination_uncertainty.py
+          python experiments/effect_size_calculator.py
+          python experiments/splay_tree.py
+          python experiments/surface_code_threshold.py
+          python experiments/distributed_round_counter.py

@@ -1,5 +1,12 @@
 # Open Problems in Computer Science
 
+[![Verify Dossiers & Experiments](https://github.com/solcat1007/open-problems-in-cs/actions/workflows/ci.yml/badge.svg)](https://github.com/solcat1007/open-problems-in-cs/actions/workflows/ci.yml)
+![Dossiers](https://img.shields.io/badge/dossiers-100-1d4ed8)
+![Interactive Demos](https://img.shields.io/badge/demos-6%20live-15803d)
+![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20MIT-green)
+
+> **在线交互式档案阅读器与演示总台**：[https://solcat1007.github.io/open-problems-in-cs/](https://solcat1007.github.io/open-problems-in-cs/)
+>
 > 一份关于计算机科学 **100 个开放问题** 的结构化研究档案库。
 > 每个问题一份档案：**形式化陈述 · 已知障碍 · 当前最好结果 · 研究路线图 · 可核查文献 · 可运行实验**。
 
